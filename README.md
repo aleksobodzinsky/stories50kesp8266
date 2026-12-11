@@ -30,7 +30,7 @@ No external PSRAM, no SD card, and no Python setup needed-`stories50kq4.h` is pr
 ## Quick Start
 
 ### 1. Open the Sketch
-Clone or download this repository and open `stories50kesp8266.ino` in Arduino IDE (`llama50kq4.h` is already in the same folder).
+Clone or download this repository and open `stories50kesp8266.ino` in Arduino IDE (`stories50kq4.h` is already in the same folder).
 
 ### 2. Configure & Flash to ESP8266
 1. Select **Tools → Board → esp8266 → NodeMCU 1.0 (ESP-12E Module)** (or your ESP8266 variant).
@@ -58,7 +58,7 @@ Ready! Type a prompt:
 ```text
 stories50kesp8266/
 ├── stories50kesp8266.ino   # Main Arduino inference engine, BPE tokenizer & repetition penalty
-├── llama50kq4.h          # Prebuilt Q4_0 INT4 weights, UQ6.10 scales, FP32 norms & 4096-token vocab
+├── stories50kq4.h          # Prebuilt Q4_0 INT4 weights, UQ6.10 scales, FP32 norms & 4096-token vocab
 └── README.md             # Documentation and setup guide
 ```
 
