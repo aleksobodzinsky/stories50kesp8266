@@ -2,12 +2,12 @@
 
 Run the **49,554-parameter TinyStories Llama 2 model** ([delphi-suite/stories-llama2-50k](https://huggingface.co/delphi-suite/stories-llama2-50k), `llama2.c` architecture) completely offline on a **$2 ESP8266** microcontroller-with **~7.3 KB of free SRAM** to spare and at **~9.5 tokens/sec**.
 
-No external PSRAM, no SD card, and no Python setup needed-`llama50kq4.h` is prebuilt and included in the repository so you can open the sketch in Arduino IDE and flash it right away.
+No external PSRAM, no SD card, and no Python setup needed-`stories50kq4.h` is prebuilt and included in the repository so you can open the sketch in Arduino IDE and flash it right away.
 
 ---
 
 ## Features
-* **Prebuilt & Ready to Flash:** Includes the pre-quantized `llama50kq4.h` header ready for direct compilation in Arduino IDE.
+* **Prebuilt & Ready to Flash:** Includes the pre-quantized `stories50kq4.h` header ready for direct compilation in Arduino IDE.
 * **Zero-`malloc` Hybrid SRAM + Flash Execution:** Keeps transformer layer weights (`wq, wk, wv, wo, w1, w2, w3`) and a **176-token `int16_t` KV cache** in static SRAM, while streaming the 4,096-token embedding and classifier tables directly from `PROGMEM` using 32-bit aligned Flash reads.
 * **Modem-Sleep Heap Boost:** Disables the Wi-Fi radio at boot via `user_interface.h` to reclaim ~20 KB of system DRAM without external Wi-Fi library overhead.
 * **Interactive BPE Prompting & Repetition Penalty:** Type any story starter over USB Serial (`115200` baud) to encode it on-device via greedy BPE merging and generate text with a 32-token sliding-window repetition penalty.
@@ -30,7 +30,7 @@ No external PSRAM, no SD card, and no Python setup needed-`llama50kq4.h` is preb
 ## Quick Start
 
 ### 1. Open the Sketch
-Clone or download this repository and open `llama50kesp8266.ino` in Arduino IDE (`llama50kq4.h` is already in the same folder).
+Clone or download this repository and open `stories50kesp8266.ino` in Arduino IDE (`llama50kq4.h` is already in the same folder).
 
 ### 2. Configure & Flash to ESP8266
 1. Select **Tools → Board → esp8266 → NodeMCU 1.0 (ESP-12E Module)** (or your ESP8266 variant).
@@ -56,8 +56,8 @@ Ready! Type a prompt:
 ## Repository Structure
 
 ```text
-llama50kesp8266/
-├── llama50kesp8266.ino   # Main Arduino inference engine, BPE tokenizer & repetition penalty
+stories50kesp8266/
+├── stories50kesp8266.ino   # Main Arduino inference engine, BPE tokenizer & repetition penalty
 ├── llama50kq4.h          # Prebuilt Q4_0 INT4 weights, UQ6.10 scales, FP32 norms & 4096-token vocab
 └── README.md             # Documentation and setup guide
 ```
